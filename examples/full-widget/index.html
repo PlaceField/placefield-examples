@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlaceField Full Widget Example</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.placefield.dev/placefield-widget.css">
+  <style>
+    :root {
+      color: #0f172a;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f8fafc;
+    }
+
+    main {
+      width: min(100% - 32px, 760px);
+      margin: 56px auto;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 32px;
+      line-height: 1.1;
+    }
+
+    p {
+      color: #475569;
+      font-size: 16px;
+    }
+
+    a {
+      color: #16a34a;
+      font-weight: 750;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    form {
+      display: grid;
+      gap: 18px;
+      margin-top: 28px;
+      padding: 24px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      font-weight: 700;
+    }
+
+    input {
+      min-height: 44px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0 12px;
+      font: inherit;
+    }
+
+    pre {
+      overflow: auto;
+      margin: 0;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #ecfdf5;
+      padding: 16px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="/">Back to examples</a></p>
+    <h1>Full Widget</h1>
+    <p>Use the Full Widget when you want a complete location autocomplete field for city, region, and country suggestions.</p>
+
+    <form>
+      <label for="location">
+        Location
+        <input id="location" name="location" autocomplete="off">
+      </label>
+
+      <input id="location_id" name="location_id" type="hidden">
+      <input id="country" name="country" type="hidden">
+      <input id="hierarchy" name="hierarchy" type="hidden">
+      <input id="lat" name="lat" type="hidden">
+      <input id="lon" name="lon" type="hidden">
+
+      <pre id="selected-result">Select a result to inspect the fields.</pre>
+    </form>
+  </main>
+
+  <script src="https://cdn.placefield.dev/placefield-widget.min.js"></script>
+  <script>
+    const selectedResult = document.querySelector("#selected-result");
+
+    PlaceField.widget("#location", {
+      endpoint: "https://api.placefield.dev/v1/locations/autocomplete",
+      key: "pf_pub_xxx",
+      proximity: "ip",
+      typePreset: "default",
+      lang: "en",
+      mobile: "fullscreen",
+      fields: {
+        id: "#location_id",
+        country: "#country",
+        hierarchy: "#hierarchy",
+        lat: "#lat",
+        lon: "#lon"
+      },
+      onSelect: function(result) {
+        selectedResult.textContent = JSON.stringify(result, null, 2);
+      }
+    });
+  </script>
+</body>
+</html>

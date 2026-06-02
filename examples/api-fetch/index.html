@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlaceField API Fetch Example</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <style>
+    :root {
+      color: #0f172a;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: #f8fafc;
+    }
+
+    main {
+      width: min(100% - 32px, 820px);
+      margin: 56px auto;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 32px;
+      line-height: 1.1;
+    }
+
+    p {
+      color: #475569;
+      font-size: 16px;
+    }
+
+    a {
+      color: #16a34a;
+      font-weight: 750;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    label {
+      display: grid;
+      gap: 8px;
+      margin-top: 28px;
+      font-weight: 700;
+    }
+
+    input {
+      min-height: 46px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0 12px;
+      font: inherit;
+    }
+
+    ul {
+      display: grid;
+      gap: 10px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 14px;
+    }
+
+    strong {
+      display: block;
+    }
+
+    span {
+      color: #475569;
+      font-size: 14px;
+    }
+
+    pre {
+      overflow: auto;
+      margin-top: 18px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #ecfdf5;
+      padding: 16px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="/">Back to examples</a></p>
+    <h1>API Fetch</h1>
+    <p>Call the autocomplete endpoint directly when you want full control over rendering and selection behavior.</p>
+
+    <label for="query">
+      Search
+      <input id="query" value="paris" autocomplete="off">
+    </label>
+
+    <ul id="results" aria-live="polite"></ul>
+    <pre id="raw-response">Waiting for a query...</pre>
+  </main>
+
+  <script>
+    const endpoint = "https://api.placefield.dev/v1/locations/autocomplete";
+    const key = "pf_pub_xxx";
+    const queryInput = document.querySelector("#query");
+    const resultsList = document.querySelector("#results");
+    const rawResponse = document.querySelector("#raw-response");
+    let debounceTimer;
+
+    async function searchLocations(query) {
+      const url = new URL(endpoint);
+      url.searchParams.set("q", query);
+      url.searchParams.set("key", key);
+      url.searchParams.set("proximity", "none");
+      url.searchParams.set("typePreset", "default");
+      url.searchParams.set("lang", "en");
+      url.searchParams.set("limit", "8");
+
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error(`PlaceField request failed with ${response.status}`);
+      }
+
+      return response.json();
+    }
+
+    function renderResults(data) {
+      const results = data.results || [];
+      resultsList.innerHTML = "";
+
+      for (const result of results) {
+        const item = document.createElement("li");
+        item.innerHTML = `
+          <strong>${result.label || result.name}</strong>
+          <span>${result.type} - ${result.country && result.country.name ? result.country.name : "Unknown country"}</span>
+        `;
+        resultsList.appendChild(item);
+      }
+
+      rawResponse.textContent = JSON.stringify(data, null, 2);
+    }
+
+    async function runSearch() {
+      if (key === "pf_pub_xxx") {
+        resultsList.innerHTML = "";
+        rawResponse.textContent = "Replace pf_pub_xxx with a public browser key and allowlist this origin before running the request.";
+        return;
+      }
+
+      const query = queryInput.value.trim();
+      if (query.length === 0) {
+        resultsList.innerHTML = "";
+        rawResponse.textContent = "Enter a query.";
+        return;
+      }
+
+      try {
+        rawResponse.textContent = "Loading...";
+        renderResults(await searchLocations(query));
+      } catch (error) {
+        resultsList.innerHTML = "";
+        rawResponse.textContent = error.message;
+      }
+    }
+
+    queryInput.addEventListener("input", () => {
+      window.clearTimeout(debounceTimer);
+      debounceTimer = window.setTimeout(runSearch, 250);
+    });
+
+    runSearch();
+  </script>
+</body>
+</html>
