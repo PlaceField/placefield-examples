@@ -42,7 +42,7 @@ export default function App() {
         widgetInstance = PlaceField.widget(inputRef.current, {
           endpoint: "https://api.placefield.dev/v1/locations/autocomplete",
           key: "pf_pub_xxx",
-          proximity: "ip",
+          geoBias: "country",
           typePreset: "default",
           lang: "en",
           mobile: "fullscreen",
@@ -77,8 +77,12 @@ export default function App() {
       </p>
       <h1>React example using Full Widget</h1>
       <p>
-        A small React example using the hosted Full Widget for city, region, and country
-        autocomplete.
+        A small React example using the hosted Full Widget for city, administrative
+        area, and country autocomplete.
+      </p>
+      <p>
+        This example uses <code>geoBias: "country"</code>. Use <code>geoBias: "nearby"</code>{" "}
+        when nearby ranking matters.
       </p>
 
       <form>

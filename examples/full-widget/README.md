@@ -4,6 +4,8 @@ This example uses the hosted PlaceField Full Widget bundle.
 
 Use this path when you want a ready-made location autocomplete field with bundled CSS and optional fullscreen mobile search.
 
+The example uses `geoBias: "country"` for requester-country ranking. Use `geoBias: "nearby"` when nearby ranking matters across nearby places, or `geoBias: "none"` for deterministic worldwide ranking. Add `countries: ["US", "CA"]` only when your form should hard-allow specific countries; use `countryMode: "filter"` only with one `country`.
+
 ## Run
 
 From the repository root:

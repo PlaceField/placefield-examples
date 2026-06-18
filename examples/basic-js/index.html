@@ -81,6 +81,7 @@
     <p><a href="/">Back to examples</a></p>
     <h1>Basic JS</h1>
     <p>Use Basic JS when you want to keep your own input and UI while storing structured PlaceField result data.</p>
+    <p>This example uses <code>geoBias: "country"</code>. Use <code>geoBias: "nearby"</code> when nearby ranking matters.</p>
 
     <form>
       <label for="city">
@@ -116,7 +117,7 @@
     PlaceField.attach("#city", {
       endpoint: "https://api.placefield.dev/v1/locations/autocomplete",
       key: "pf_pub_xxx",
-      proximity: "ip",
+      geoBias: "country",
       typePreset: "default",
       lang: "en",
       fields: {

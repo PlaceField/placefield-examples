@@ -1,6 +1,6 @@
 # PlaceField Examples
 
-Example integrations for [PlaceField](https://placefield.dev), a commercial location autocomplete API and JavaScript widget for city, municipality, administrative area, region, and country form fields.
+Example integrations for [PlaceField](https://placefield.dev), a commercial location autocomplete API and JavaScript widget for city, administrative area, and country form fields.
 
 PlaceField itself is not open source. This repository contains sample integration code only.
 
@@ -16,6 +16,8 @@ Autocomplete results can include:
 - Country
 - Administrative hierarchy
 - Coordinates when available
+
+When you pass `lang`, PlaceField localizes the visible result surface together when names are available: `name`, `label`, `country.name`, and `hierarchy[].name`. Stable IDs, types, country codes, and hierarchy codes remain language-neutral.
 
 PlaceField is not an address autocomplete, address validation, reverse geocoding, routing, map tile, or POI search product.
 
@@ -49,7 +51,13 @@ To run them against the hosted PlaceField API:
 
 Public browser keys use the `pf_pub_` prefix and are sent from browser integrations. Secret server keys use the `pf_live_` prefix and must stay on your backend.
 
-The examples are configured for worldwide forms. Add `country`, `countries`, or `countryMode` only when your form should bias or filter results for a specific country.
+The examples are configured for worldwide forms, except where an example explicitly demonstrates country scope. Add `country` when a form should bias toward one country, `countries` when a form should hard-allow only specific ISO country codes, and `countryMode: "filter"` only when results must stay inside one supplied country.
+
+Use `geoBias: "country"` for requester-country ranking in browser widgets, `geoBias: "nearby"` when nearby ranking matters across nearby places, and `geoBias: "none"` when you need deterministic worldwide results.
+
+The examples use `typePreset: "default"` for normal form-friendly city, municipality, island, state, province, and country results. Use `typePreset: "broad"` or explicit `types` only when your form intentionally needs smaller locality/supporting layers such as towns, parishes, or regions.
+
+Use `lang` for display language selection. It affects the human-facing names returned in the result, including the label, country name, and hierarchy names.
 
 Do not commit real API keys.
 

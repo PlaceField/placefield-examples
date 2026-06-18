@@ -79,7 +79,8 @@
   <main>
     <p><a href="/">Back to examples</a></p>
     <h1>Full Widget</h1>
-    <p>Use the Full Widget when you want a complete location autocomplete field for city, region, and country suggestions.</p>
+    <p>Use the Full Widget when you want a complete location autocomplete field for city, administrative area, and country suggestions.</p>
+    <p>This example uses <code>geoBias: "country"</code>. Use <code>geoBias: "nearby"</code> when nearby ranking matters.</p>
 
     <form>
       <label for="location">
@@ -104,7 +105,7 @@
     PlaceField.widget("#location", {
       endpoint: "https://api.placefield.dev/v1/locations/autocomplete",
       key: "pf_pub_xxx",
-      proximity: "ip",
+      geoBias: "country",
       typePreset: "default",
       lang: "en",
       mobile: "fullscreen",

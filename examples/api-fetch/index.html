@@ -46,7 +46,8 @@
       font-weight: 700;
     }
 
-    input {
+    input,
+    select {
       min-height: 46px;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
@@ -74,6 +75,7 @@
     }
 
     span {
+      display: block;
       color: #475569;
       font-size: 14px;
     }
@@ -94,10 +96,29 @@
     <p><a href="/">Back to examples</a></p>
     <h1>API Fetch</h1>
     <p>Call the autocomplete endpoint directly when you want full control over rendering and selection behavior.</p>
+    <p>This example uses <code>geoBias=none</code> for deterministic results. Choose the US/Canada allowlist to see the <code>countries</code> request parameter.</p>
 
     <label for="query">
       Search
-      <input id="query" value="paris" autocomplete="off">
+      <input id="query" value="new york" autocomplete="off">
+    </label>
+
+    <label for="language">
+      Language
+      <select id="language">
+        <option value="en">English</option>
+        <option value="pt">Portuguese</option>
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+      </select>
+    </label>
+
+    <label for="country-scope">
+      Country scope
+      <select id="country-scope">
+        <option value="worldwide">Worldwide</option>
+        <option value="north-america">US and Canada</option>
+      </select>
     </label>
 
     <ul id="results" aria-live="polite"></ul>
@@ -108,18 +129,24 @@
     const endpoint = "https://api.placefield.dev/v1/locations/autocomplete";
     const key = "pf_pub_xxx";
     const queryInput = document.querySelector("#query");
+    const languageInput = document.querySelector("#language");
+    const countryScopeInput = document.querySelector("#country-scope");
     const resultsList = document.querySelector("#results");
     const rawResponse = document.querySelector("#raw-response");
     let debounceTimer;
 
-    async function searchLocations(query) {
+    async function searchLocations(query, language, countryScope) {
       const url = new URL(endpoint);
       url.searchParams.set("q", query);
       url.searchParams.set("key", key);
-      url.searchParams.set("proximity", "none");
+      url.searchParams.set("geoBias", "none");
       url.searchParams.set("typePreset", "default");
-      url.searchParams.set("lang", "en");
+      url.searchParams.set("lang", language);
       url.searchParams.set("limit", "8");
+
+      if (countryScope === "north-america") {
+        url.searchParams.set("countries", "US,CA");
+      }
 
       const response = await fetch(url);
       if (!response.ok) {
@@ -134,11 +161,24 @@
       resultsList.innerHTML = "";
 
       for (const result of results) {
+        const hierarchy = (result.hierarchy || [])
+          .map((item) => item.name)
+          .filter(Boolean)
+          .join(" > ");
         const item = document.createElement("li");
-        item.innerHTML = `
-          <strong>${result.label || result.name}</strong>
-          <span>${result.type} - ${result.country && result.country.name ? result.country.name : "Unknown country"}</span>
-        `;
+        const title = document.createElement("strong");
+        title.textContent = result.label || result.name;
+        item.appendChild(title);
+
+        const meta = document.createElement("span");
+        meta.textContent = `${result.type} - ${result.country && result.country.name ? result.country.name : "Unknown country"}`;
+        item.appendChild(meta);
+
+        if (hierarchy) {
+          const hierarchyText = document.createElement("span");
+          hierarchyText.textContent = hierarchy;
+          item.appendChild(hierarchyText);
+        }
         resultsList.appendChild(item);
       }
 
@@ -161,7 +201,7 @@
 
       try {
         rawResponse.textContent = "Loading...";
-        renderResults(await searchLocations(query));
+        renderResults(await searchLocations(query, languageInput.value, countryScopeInput.value));
       } catch (error) {
         resultsList.innerHTML = "";
         rawResponse.textContent = error.message;
@@ -172,6 +212,9 @@
       window.clearTimeout(debounceTimer);
       debounceTimer = window.setTimeout(runSearch, 250);
     });
+
+    languageInput.addEventListener("change", runSearch);
+    countryScopeInput.addEventListener("change", runSearch);
 
     runSearch();
   </script>

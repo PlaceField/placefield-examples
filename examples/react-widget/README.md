@@ -4,6 +4,8 @@ This example shows a small React/Vite app using the hosted PlaceField Full Widge
 
 The widget is loaded from the PlaceField CDN. This example does not package or redistribute the PlaceField widget source.
 
+The example uses `geoBias: "country"` for requester-country ranking. Use `geoBias: "nearby"` when nearby ranking matters across nearby places, or `geoBias: "none"` for deterministic worldwide ranking. Add `countries: ["US", "CA"]` only when your form should hard-allow specific countries; use `countryMode: "filter"` only with one `country`.
+
 ## Run
 
 ```bash
