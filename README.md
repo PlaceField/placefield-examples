@@ -1,12 +1,12 @@
 # PlaceField Examples
 
-Example integrations for [PlaceField](https://placefield.dev), a commercial location autocomplete API and JavaScript widget for city, administrative area, and country form fields.
+Example integrations for [PlaceField](https://placefield.dev), a commercial location autocomplete API and JavaScript widget for city, administrative area, and country search in apps, backends, and forms.
 
 PlaceField itself is not open source. This repository contains sample integration code only.
 
 ## What PlaceField Is
 
-PlaceField helps production forms collect structured location data without turning a simple location field into a maps, address, routing, or POI search workflow.
+PlaceField helps production integrations and forms work with structured location data without turning city, region, and country search into a maps, address, routing, or POI workflow.
 
 Autocomplete results can include:
 
@@ -25,7 +25,7 @@ PlaceField is not an address autocomplete, address validation, reverse geocoding
 
 | Example | Use When |
 | --- | --- |
-| [`examples/api-fetch`](examples/api-fetch) | You want to call the autocomplete API directly from browser JavaScript. |
+| [`examples/api-fetch`](examples/api-fetch) | You want to call the autocomplete API directly and render your own results. |
 | [`examples/basic-js`](examples/basic-js) | You want PlaceField behavior attached to your own input and UI. |
 | [`examples/full-widget`](examples/full-widget) | You want a ready-made autocomplete field with bundled UI. |
 | [`examples/react-widget`](examples/react-widget) | You want a React/Vite example using the Full Widget. |
@@ -51,11 +51,11 @@ To run them against the hosted PlaceField API:
 
 Public browser keys use the `pf_pub_` prefix and are sent from browser integrations. Secret server keys use the `pf_live_` prefix and must stay on your backend.
 
-The examples are configured for worldwide forms, except where an example explicitly demonstrates country scope. Add `country` when a form should bias toward one country, `countries` when a form should hard-allow only specific ISO country codes, and `countryMode: "filter"` only when results must stay inside one supplied country.
+The examples are configured for worldwide integrations, except where an example explicitly demonstrates country scope. Add `country` when a workflow should bias toward one country, `countries` when a workflow should hard-allow only specific ISO country codes, and `countryMode: "filter"` only when results must stay inside one supplied country.
 
 Use `geoBias: "country"` for requester-country ranking in browser widgets, `geoBias: "nearby"` when nearby ranking matters across nearby places, and `geoBias: "none"` when you need deterministic worldwide results.
 
-The examples use `typePreset: "default"` for normal form-friendly city, municipality, island, state, province, and country results. Use `typePreset: "broad"` or explicit `types` only when your form intentionally needs smaller locality/supporting layers such as towns, parishes, or regions.
+The examples use `typePreset: "default"` for normal city, municipality, state, province, and country results. Use `typePreset: "broad"` or explicit `types` only when your workflow intentionally needs smaller locality/supporting layers such as towns, parishes, islands, or regions.
 
 Use `lang` for display language selection. It affects the human-facing names returned in the result, including the label, country name, and hierarchy names.
 

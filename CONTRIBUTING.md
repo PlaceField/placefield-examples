@@ -21,7 +21,7 @@ Framework examples, such as React, should be described as examples of one of tho
 Example copy must match the real PlaceField product:
 
 - PlaceField is one location autocomplete API and browser widget system.
-- PlaceField is for city, administrative area, and country form fields.
+- PlaceField is for city, administrative area, and country search in apps, backends, and forms.
 - PlaceField can return coordinates when available.
 - `lang` is a display-language preference for visible names. When localized names exist, `name`, `label`, `country.name`, and `hierarchy[].name` localize together while stable IDs, types, and codes stay unchanged.
 - PlaceField is not address autocomplete, address validation, reverse geocoding, routing, map tiles, map UI, or POI/business search.
@@ -39,7 +39,7 @@ Default examples should:
 - Use `geoBias: "country"` for browser widget examples when demonstrating the normal production default.
 - Mention `geoBias: "nearby"` when an example or note is about nearby ranking, including nearby cross-border results.
 - Use `countries` for multi-country allowlists. Use `countryMode=filter` only with a single `country`.
-- Use `typePreset: "default"` for normal form-friendly examples, including curated island results. Use `broad` or explicit `types` only when the example intentionally needs smaller locality/supporting layers such as towns, parishes, or regions.
+- Use `typePreset: "default"` for normal city, municipality, state, province, and country examples. Use `broad` or explicit `types` only when the example intentionally needs smaller locality/supporting layers such as towns, parishes, islands, or regions.
 
 Avoid defaulting examples to any specific country unless that is the point of the example.
 
