@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PlaceField Full Widget Example</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <link rel="stylesheet" href="https://cdn.placefield.dev/placefield-widget.css">
   <style>
     :root {
@@ -72,12 +72,14 @@
       color: #ecfdf5;
       padding: 16px;
       font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-word;
     }
   </style>
 </head>
 <body>
   <main>
-    <p><a href="/">Back to examples</a></p>
+    <p><a href="../../">Back to examples</a></p>
     <h1>Full Widget</h1>
     <p>Use the Full Widget when you want a complete location autocomplete field for city, administrative area, and country suggestions.</p>
     <p>This example uses <code>geoBias: "country"</code>. Use <code>geoBias: "nearby"</code> when nearby ranking matters.</p>
@@ -101,25 +103,33 @@
   <script src="https://cdn.placefield.dev/placefield-widget.min.js"></script>
   <script>
     const selectedResult = document.querySelector("#selected-result");
+    const placeFieldKey = "pf_pub_xxx";
 
-    PlaceField.widget("#location", {
-      endpoint: "https://api.placefield.dev/v1/locations/autocomplete",
-      key: "pf_pub_xxx",
-      geoBias: "country",
-      typePreset: "default",
-      lang: "en",
-      mobile: "fullscreen",
-      fields: {
-        id: "#location_id",
-        country: "#country",
-        hierarchy: "#hierarchy",
-        lat: "#lat",
-        lon: "#lon"
-      },
-      onSelect: function(result) {
-        selectedResult.textContent = JSON.stringify(result, null, 2);
-      }
-    });
+    if (placeFieldKey === "pf_pub_xxx") {
+      selectedResult.textContent = "Replace pf_pub_xxx with a public browser key and allowlist this origin before trying autocomplete.";
+    } else {
+      PlaceField.widget("#location", {
+        endpoint: "https://api.placefield.dev/v1/locations/autocomplete",
+        key: placeFieldKey,
+        geoBias: "country",
+        typePreset: "default",
+        lang: "en",
+        mobile: "fullscreen",
+        fields: {
+          id: "#location_id",
+          country: "#country",
+          hierarchy: "#hierarchy",
+          lat: "#lat",
+          lon: "#lon"
+        },
+        onSelect: function(result) {
+          selectedResult.textContent = JSON.stringify(result, null, 2);
+        },
+        onError: function(error) {
+          selectedResult.textContent = error.message;
+        }
+      });
+    }
   </script>
 </body>
 </html>

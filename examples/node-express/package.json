@@ -1,0 +1,17 @@
+{
+  "name": "placefield-node-express-example",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend PlaceField autocomplete example using Node.js and Express.",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

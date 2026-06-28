@@ -1,80 +1,109 @@
 # PlaceField Examples
 
-Example integrations for [PlaceField](https://placefield.dev), a commercial location autocomplete API and JavaScript widget for city, administrative area, and country search in apps, backends, and forms.
+Production-friendly starting points for adding [PlaceField](https://placefield.dev) location autocomplete to apps, backends, and forms.
 
-PlaceField itself is not open source. This repository contains sample integration code only.
-
-## What PlaceField Is
-
-PlaceField helps production integrations and forms work with structured location data without turning city, region, and country search into a maps, address, routing, or POI workflow.
-
-Autocomplete results can include:
-
-- Stable PlaceField location ID
-- Place type
-- Display name and label
-- Country
-- Administrative hierarchy
-- Coordinates when available
-
-When you pass `lang`, PlaceField localizes the visible result surface together when names are available: `name`, `label`, `country.name`, and `hierarchy[].name`. Stable IDs, types, country codes, and hierarchy codes remain language-neutral.
+PlaceField is a commercial API and hosted JavaScript widget for city, administrative area, and country search. PlaceField itself is not open source; this repository contains sample integration code only.
 
 PlaceField is not an address autocomplete, address validation, reverse geocoding, routing, map tile, or POI search product.
 
-## Examples
+## Start Here
 
-| Example | Use When |
-| --- | --- |
-| [`examples/api-fetch`](examples/api-fetch) | You want to call the autocomplete API directly and render your own results. |
-| [`examples/basic-js`](examples/basic-js) | You want PlaceField behavior attached to your own input and UI. |
-| [`examples/full-widget`](examples/full-widget) | You want a ready-made autocomplete field with bundled UI. |
-| [`examples/react-widget`](examples/react-widget) | You want a React/Vite example using the Full Widget. |
+Most production apps should put PlaceField behind their own backend route:
 
-## Links
+```text
+Browser or mobile app -> your backend route -> PlaceField API
+```
 
-- Product: [placefield.dev](https://placefield.dev)
-- Docs: [placefield.dev/docs](https://placefield.dev/docs)
-- API reference: [placefield.dev/api](https://placefield.dev/api)
-- Location autocomplete API overview: [placefield.dev/location-autocomplete-api](https://placefield.dev/location-autocomplete-api)
-- Widget overview: [placefield.dev/location-autocomplete-widget](https://placefield.dev/location-autocomplete-widget)
-- FAQ: [placefield.dev/faq](https://placefield.dev/faq)
+That keeps a `pf_live_...` server key on your server and lets your app return only the structured location data it needs.
+
+- Backend/API examples: [`examples/node-express`](examples/node-express) and [`examples/aspnet-minimal-api`](examples/aspnet-minimal-api)
+- Browser widget examples: [`examples/basic-js`](examples/basic-js), [`examples/full-widget`](examples/full-widget), and [`examples/react-widget`](examples/react-widget)
+- Custom rendering example: [`examples/api-fetch`](examples/api-fetch)
+- Static examples companion: [placefield.github.io/placefield-examples](https://placefield.github.io/placefield-examples/)
+- Canonical docs: [placefield.dev/docs](https://placefield.dev/docs) and [placefield.dev/api](https://placefield.dev/api)
+
+The GitHub Pages companion is intentionally static. It does not embed a live PlaceField key and does not call the PlaceField API from GitHub Pages.
+
+## Choose An Example
+
+| Example | Best Starting Point For | Key Setup |
+| --- | --- | --- |
+| [`examples/node-express`](examples/node-express) | Node/Express backend API route | Replace `pf_live_xxx` in `placefield.config.json` |
+| [`examples/aspnet-minimal-api`](examples/aspnet-minimal-api) | ASP.NET Minimal API backend route | Replace `pf_live_xxx` in `appsettings.json` |
+| [`examples/api-fetch`](examples/api-fetch) | Direct API call with your own rendering | Replace `pf_pub_xxx` in the page |
+| [`examples/basic-js`](examples/basic-js) | Autocomplete behavior attached to your own input | Replace `pf_pub_xxx` in the page |
+| [`examples/full-widget`](examples/full-widget) | Ready-made autocomplete field with bundled UI | Replace `pf_pub_xxx` in the page |
+| [`examples/react-widget`](examples/react-widget) | React/Vite TypeScript app using `@placefield/widget` and the Full Widget | Replace `PLACEFIELD_KEY` in `src/App.tsx` |
+
+You do not need to install or copy every example. Pick the closest starting point and adapt that one.
 
 ## Keys And Origins
 
-These examples use placeholder keys such as `pf_pub_xxx`.
+These examples use placeholder keys only.
 
-To run them against the hosted PlaceField API:
+- `pf_live_...` keys are secret server keys. Keep them on your backend.
+- `pf_pub_...` keys are public browser keys. They can be used from browser examples after you allowlist the exact local or production origin in the PlaceField dashboard.
+- Do not commit real API keys.
+- Do not add a PlaceField key to GitHub Pages. The Pages site is for discovery and example routing only.
 
-1. Request or create a PlaceField public browser key.
-2. Replace `pf_pub_xxx` with your public key.
-3. Add the exact local or production origin in the PlaceField dashboard.
+For parameter details, response fields, limits, and product behavior, use the official documentation:
 
-Public browser keys use the `pf_pub_` prefix and are sent from browser integrations. Secret server keys use the `pf_live_` prefix and must stay on your backend.
+- [Docs](https://placefield.dev/docs)
+- [API reference](https://placefield.dev/api)
+- [Location autocomplete API overview](https://placefield.dev/location-autocomplete-api)
+- [Widget overview](https://placefield.dev/location-autocomplete-widget)
+- [FAQ](https://placefield.dev/faq)
 
-The examples are configured for worldwide integrations, except where an example explicitly demonstrates country scope. Add `country` when a workflow should bias toward one country, `countries` when a workflow should hard-allow only specific ISO country codes, and `countryMode: "filter"` only when results must stay inside one supplied country.
+## Run Locally
 
-Use `geoBias: "country"` for requester-country ranking in browser widgets, `geoBias: "nearby"` when nearby ranking matters across nearby places, and `geoBias: "none"` when you need deterministic worldwide results.
+### Node/Express
 
-The examples use `typePreset: "default"` for normal city, municipality, state, province, and country results. Use `typePreset: "broad"` or explicit `types` only when your workflow intentionally needs smaller locality/supporting layers such as towns, parishes, islands, or regions.
+```powershell
+cd examples/node-express
+npm install
+npm run dev
+```
 
-Use `lang` for display language selection. It affects the human-facing names returned in the result, including the label, country name, and hierarchy names.
+Open:
 
-Do not commit real API keys.
+```text
+http://localhost:3000/
+```
 
-## Running Static Examples
+### ASP.NET Minimal API
 
-For static examples, serve the repository over a local HTTP server with Node:
+```powershell
+cd examples/aspnet-minimal-api
+dotnet run
+```
+
+Open:
+
+```text
+http://localhost:5187/
+```
+
+Visual Studio users can open `examples/aspnet-minimal-api/PlaceField.AspNetMinimalApiExample.sln` and press Start Debugging.
+
+### Static Browser Examples
 
 ```bash
 npx http-server . -p 8080
 ```
 
-Then open:
+Open:
 
 - `http://localhost:8080/`
 - `http://localhost:8080/examples/api-fetch/`
-- `http://localhost:8080/examples/full-widget/`
 - `http://localhost:8080/examples/basic-js/`
+- `http://localhost:8080/examples/full-widget/`
+- `http://localhost:8080/examples/react-widget/`
+
+The React example is a Vite TypeScript app. From `examples/react-widget`, run `npm install`, `npm run typecheck`, and `npm run dev` to see the live React version.
+
+## Maintainer Boundary
+
+Keep this README and the GitHub Pages companion focused on discovery, example selection, and local run instructions. Canonical API contracts, billing, limits, dashboard behavior, and product documentation should stay on [placefield.dev](https://placefield.dev/docs).
 
 ## License
 

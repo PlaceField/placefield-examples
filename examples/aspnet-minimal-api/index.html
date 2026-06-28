@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlaceField ASP.NET Minimal API Backend Example</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <style>
+    :root {
+      color: #0f172a;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f8fafc;
+    }
+
+    body {
+      margin: 0;
+      background: #f8fafc;
+    }
+
+    main {
+      width: min(100% - 32px, 860px);
+      margin: 56px auto;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 36px;
+      line-height: 1.1;
+    }
+
+    h2 {
+      margin: 32px 0 12px;
+      font-size: 22px;
+    }
+
+    p,
+    li {
+      color: #475569;
+      font-size: 16px;
+      line-height: 1.62;
+    }
+
+    a {
+      color: #15803d;
+      font-weight: 750;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+
+    pre {
+      overflow: auto;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #ecfdf5;
+      padding: 16px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .notice {
+      margin-top: 20px;
+      border-left: 3px solid #16a34a;
+      padding-left: 14px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p><a href="../../">Back to examples</a></p>
+    <h1>ASP.NET Minimal API Backend</h1>
+    <p>This backend example keeps the PlaceField secret key on the server and exposes a local <code>/api/locations/autocomplete</code> route for your app.</p>
+
+    <h2>Run Locally</h2>
+    <pre>cd examples/aspnet-minimal-api
+dotnet run</pre>
+    <p>Open <code>http://localhost:5187/</code>. In Visual Studio, open <code>PlaceField.AspNetMinimalApiExample.sln</code> and click Start Debugging.</p>
+
+    <h2>Configure The Key</h2>
+    <p>Replace the placeholder in <code>appsettings.json</code> when you want real PlaceField results:</p>
+    <pre>{
+  "PlaceField": {
+    "SecretKey": "pf_live_xxx",
+    "AutocompleteUrl": "https://api.placefield.dev/v1/locations/autocomplete"
+  }
+}</pre>
+
+    <h2>What The Server Does</h2>
+    <ul>
+      <li>Validates <code>q</code> before calling PlaceField.</li>
+      <li>Forwards only known autocomplete parameters.</li>
+      <li>Sends <code>Authorization: Bearer pf_live_xxx</code> from the backend.</li>
+      <li>Passes through PlaceField status codes, JSON, <code>Retry-After</code>, and API version headers.</li>
+    </ul>
+
+    <p class="notice">This static guide does not call the PlaceField API. Clone the repo and run the server locally to test with your key.</p>
+    <p><a href="https://github.com/PlaceField/placefield-examples/tree/main/examples/aspnet-minimal-api">View source on GitHub</a></p>
+  </main>
+</body>
+</html>

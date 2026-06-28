@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PlaceField API Fetch Example</title>
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <style>
     :root {
       color: #0f172a;
@@ -93,7 +93,7 @@
 </head>
 <body>
   <main>
-    <p><a href="/">Back to examples</a></p>
+    <p><a href="../../">Back to examples</a></p>
     <h1>API Fetch</h1>
     <p>Call the autocomplete endpoint directly when you want full control over rendering and selection behavior.</p>
     <p>This example uses <code>geoBias=none</code> for deterministic results. Choose the US/Canada allowlist to see the <code>countries</code> request parameter.</p>
@@ -150,7 +150,12 @@
 
       const response = await fetch(url);
       if (!response.ok) {
-        throw new Error(`PlaceField request failed with ${response.status}`);
+        const retryAfter = response.headers.get("Retry-After");
+        const errorPayload = await response.json().catch(() => null);
+        const message = errorPayload && (errorPayload.message || errorPayload.error)
+          ? errorPayload.message || errorPayload.error
+          : `PlaceField request failed with ${response.status}`;
+        throw new Error(retryAfter ? `${message} Retry after ${retryAfter} seconds.` : message);
       }
 
       return response.json();

@@ -1,0 +1,9 @@
+{
+  "placeField": {
+    "secretKey": "pf_live_xxx",
+    "autocompleteUrl": "https://api.placefield.dev/v1/locations/autocomplete"
+  },
+  "server": {
+    "port": 3000
+  }
+}
