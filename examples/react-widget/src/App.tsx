@@ -75,10 +75,10 @@ export default function App() {
       <p>
         <a href="https://github.com/PlaceField/placefield-examples">PlaceField examples</a>
       </p>
-      <h1>React example using Full Widget</h1>
+      <h1>React TypeScript example using Full Widget</h1>
       <p>
-        A small React example using the hosted Full Widget for city, administrative
-        area, and country autocomplete.
+        A small React/Vite TypeScript example using <code>@placefield/widget</code>{" "}
+        with the hosted Full Widget for city, administrative area, and country autocomplete.
       </p>
       <p>
         This example uses <code>geoBias: "country"</code>. Use <code>geoBias: "nearby"</code>{" "}
